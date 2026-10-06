@@ -1,11 +1,11 @@
-{ self, ... }: {
-	flake.nixosModules.core = { pkgs, ... }: {
-		imports = with self.nixosModules; [
-			bootloader
-			nix
-			user
-			locale
-		];
+{self, ...}: {
+  flake.nixosModules.core = {pkgs, ...}: {
+    imports = with self.nixosModules; [
+      bootloader
+      nix
+      user
+      locale
+    ];
 
     # This option defines the first version of NixOS you have installed on this particular machine,
     # and is used to maintain compatibility with application data (e.g. databases) created on older NixOS versions.
@@ -25,5 +25,5 @@
     #
     # For more information, see `man configuration.nix` or https://nixos.org/manual/nixos/stable/options#opt-system.stateVersion .
     system.stateVersion = "26.05"; # Did you read the comment?
-	};
+  };
 }
