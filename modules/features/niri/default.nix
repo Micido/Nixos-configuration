@@ -71,7 +71,7 @@
         binds = {
           "Mod+Q".spawn-sh = lib.getExe self'.packages.kitty;
           "Mod+W".close-window = {};
-          "Mod+Space".spawn-sh = "${lib.getExe self'.packages.myNoctalia} ipc call launcher toggle";
+          "Mod+Space".spawn-sh = "${lib.getExe self'.packages.rofi} -show drun";
 
           "Mod+C".center-column = {};
           "Mod+Shift+F".fullscreen-window = {};
