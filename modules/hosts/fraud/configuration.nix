@@ -69,6 +69,7 @@
       self.packages.${sys}.zen
       self.packages.${sys}.zathura
       self.packages.${sys}.rofi
+      self.packages.${sys}.tealdeer
     ];
   };
 }
