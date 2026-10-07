@@ -29,12 +29,11 @@
         size = 11;
       };
 
-      # Keybinds
-      keybindings = {
-      };
-
       # Settings
       settings = {
+				tab_bar_style = "separator";
+				tab_separator = " 󱋱 ";
+				tab_title_template = " {index} {''.join([s[:2]+'/' if s[0]=='.' else s[:1]+'/' for s in tab.active_wd.replace('/home/micido','~').split('/')])[:-1]} ";
         font_size = 11;
         scrollbar = "never";
         pixel_scroll = false;
