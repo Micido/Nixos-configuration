@@ -184,7 +184,7 @@ configuration {
 	font: "Cartograph CF 12";
 
 	foreground: @fgd;
-	background: @bg;
+	background: @cur;
 	active-background: @grn;
 	urgent-background: @red;
 
