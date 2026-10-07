@@ -61,13 +61,14 @@
       btop
       htop
       ffmpeg
-      self.packages.${sys}.zathura
       tuxedo
       bat
       lolcat
       nnn
       aria2
       self.packages.${sys}.zen
+      self.packages.${sys}.zathura
+      self.packages.${sys}.rofi
     ];
   };
 }
