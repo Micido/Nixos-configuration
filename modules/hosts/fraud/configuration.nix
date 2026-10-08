@@ -1,12 +1,9 @@
 {
   self,
-  inputs,
-  moduleWithSystem,
   ...
 }: {
   flake.nixosModules.fraudConfiguration = {
     pkgs,
-    lib,
     ...
   }: {
     imports = with self.nixosModules; [
@@ -34,7 +31,8 @@
 
     services.udisks2.enable = true;
 
-    environment.systemPackages = with pkgs; let
+    environment.systemPackages = with pkgs;
+		let
       sys = pkgs.stdenv.hostPlatform.system;
     in [
       firefox

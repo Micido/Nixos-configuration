@@ -74,11 +74,11 @@
         ]
       },
       "locked": {
-        "lastModified": 1790712860,
-        "narHash": "sha256-8BBfpXvH40bXFBMudTXsya7PwCDDbbW/HtJE1sidofc=",
+        "lastModified": 1791450014,
+        "narHash": "sha256-o8e+shTrltiZGCJ7YDtA8lGpiAiv8Mr1kkA9HImLAps=",
         "owner": "Micido",
         "repo": "neovim",
-        "rev": "82b5772deb371b298801e73ed5384669bf34941f",
+        "rev": "cb613394ef31e33d97bef26a222089c0438e3679",
         "type": "github"
       },
       "original": {
