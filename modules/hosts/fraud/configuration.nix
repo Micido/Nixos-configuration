@@ -31,6 +31,8 @@
 
     services.udisks2.enable = true;
 
+		services.dbus.enable = true;
+
     environment.systemPackages = with pkgs;
 		let
       sys = pkgs.stdenv.hostPlatform.system;
@@ -66,6 +68,7 @@
       aria2
       self.packages.${sys}.zen
       self.packages.${sys}.zathura
+			xdotool
       self.packages.${sys}.rofi
       self.packages.${sys}.tealdeer
     ];

@@ -10,6 +10,14 @@
       };
     };
 
+		hyprland = {
+			url = "github:Micido/hyprland";
+			inputs = {
+				nixpkgs.follows = "nixpkgs";
+				wrappers.follows = "wrapper-modules";
+			}
+		}
+
     flake-parts.url = "github:hercules-ci/flake-parts"; # Flake parts
     import-tree.url = "github:vic/import-tree"; # Import tree
 
