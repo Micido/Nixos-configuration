@@ -3,6 +3,7 @@
     imports = with self.nixosModules; [
       core
       audio
+      systemTheme
     ];
   };
 }
