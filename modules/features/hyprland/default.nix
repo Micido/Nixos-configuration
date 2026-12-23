@@ -1,13 +1,26 @@
-{ moduleWithSystem, ... }: {
-	flake.nixosModules.hyprland = moduleWithSystem ({ self', ... }: {
-		programs.hyprland = {
-			enable = true;
-			package = self'.packages.hyprland;
-			withUWSM = true;
-		};
-	});
+{ self, moduleWithSystem, ...}: {
+  flake.nixosModules.hyprland = moduleWithSystem ({
+    self',
+    pkgs,
+    ...
+  }: {
+		imports = with self.nixosModules; [
+			hyprpaper
+		];
 
-	perSystem = { inputs', ... }: {
-		packages.hyprland = inputs'.hyprland.packages.default;
-	};
+    environment.systemPackages = with pkgs; [
+			self'.packages.hyprland
+			rose-pine-hyprcursor
+			hyprcursor
+		];
+
+    xdg.portal.enable = true;
+    xdg.portal.extraPortals = [
+			pkgs.xdg-desktop-portal-hyprland
+		];
+  });
+
+  perSystem = {inputs', ...}: {
+    packages.hyprland = inputs'.hyprland.packages.default;
+  };
 }

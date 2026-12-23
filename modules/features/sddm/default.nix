@@ -21,9 +21,27 @@
       };
     };
   in {
-    environment.systemPackages = with pkgs; [
+    environment.systemPackages = [
       custom-theme
     ];
+
+    services.displayManager.sessionPackages = let
+      desktop = pkgs.writeText "hyprland-wrapped.desktop" ''
+        [Desktop Entry]
+        Name=Hyprland
+        Comment=Hyprland via start-hyprland
+        Exec=/run/current-system/sw/bin/start-hyprland
+        Type=Application
+        DesktopNames=Hyprland
+      '';
+    in [
+      (pkgs.runCommand "hyprland-wrapped-session" {
+          passthru.providedSessions = ["hyprland-wrapped"];
+        } ''
+          install -Dm44 ${desktop} $out/share/wayland-sessions/hyprland-wrapped.desktop
+        '')
+    ];
+    services.displayManager.defaultSession = "hyprland-wrapped";
 
     services.displayManager = {
       sddm = {
