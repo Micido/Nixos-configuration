@@ -3,12 +3,7 @@
   inputs,
   ...
 }: {
-  flake.nixosModules.niri = {
-    pkgs,
-    lib,
-    config,
-    ...
-  }: {
+  flake.nixosModules.niri = {pkgs, ...}: {
     systemd.user.services.niri.enableDefaultPath = false;
 
     programs.niri = {

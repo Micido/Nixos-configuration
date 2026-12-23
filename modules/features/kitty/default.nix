@@ -32,8 +32,8 @@
       # Settings
       settings = {
         tab_bar_style = "separator";
-        tab_separator = " 󱋱 ";
-        tab_title_template = " {index} {''.join([s[:2]+'/' if s[0]=='.' else s[:1]+'/' for s in tab.active_wd.replace('/home/micido','~').split('/')[:-1]]) + tab.active_wd.replace('/home/micido','~').split('/')[-1]} ";
+        tab_separator = "ㅤ";
+        tab_title_template = "{index} {''.join([s[:2]+'/' if s[0]=='.' else s[:1]+'/' for s in tab.active_wd.replace('/home/micido','~').split('/')[:-1]]) + tab.active_wd.replace('/home/micido','~').split('/')[-1]} ";
         font_size = 11;
         scrollbar = "never";
         pixel_scroll = false;
@@ -46,6 +46,7 @@
         cursor_trail_color = "#9ccfd8";
         cursor_shape = "beam";
         allow_remote_control = true;
+        remember_window_size = false;
       };
 
       # Theme
