@@ -1,6 +1,7 @@
 {
   inputs = {
-    nixpkgs.url = "github:nixos/nixpkgs/nixos-unstable"; # Unstable nixpkgs
+    nixpkgs-unstable.url = "github:nixos/nixpkgs/nixos-unstable"; # Unstable nixpkgs
+    nixpkgs.url = "github:nixos/nixpkgs/nixos-26.05"; # Stable nixpkgs
 
     nvim = {
       url = "github:Micido/neovim";
@@ -10,13 +11,12 @@
       };
     };
 
-		hyprland = {
-			url = "github:Micido/hyprland";
-			inputs = {
-				nixpkgs.follows = "nixpkgs";
-				wrappers.follows = "wrapper-modules";
-			};
-		};
+    hyprland = {
+      url = "github:Micido/hyprland";
+      inputs = {
+        wrapper.follows = "wrapper-modules";
+      };
+    };
 
     flake-parts.url = "github:hercules-ci/flake-parts"; # Flake parts
     import-tree.url = "github:vic/import-tree"; # Import tree
