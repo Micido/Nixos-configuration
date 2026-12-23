@@ -1,17 +1,22 @@
 {
+  inputs,
   self,
   ...
 }: {
-  flake.nixosModules.fraudConfiguration = {
-    pkgs,
-    ...
-  }: {
+  flake.nixosModules.fraudConfiguration = {pkgs, ...}: let
+    pkgsUnstable = import inputs.nixpkgs-unstable {
+      system = pkgs.stdenv.hostPlatform.system;
+      config.allowUnfree = true;
+    };
+  in {
     imports = with self.nixosModules; [
       fraudHardware
       zsh
       nvim
       kitty
       niri
+			dunst
+      hyprland
       sddm
       base
     ];
@@ -31,18 +36,25 @@
 
     services.udisks2.enable = true;
 
-		services.dbus.enable = true;
+    boot.initrd.systemd.dbus.enable = true;
 
-    environment.systemPackages = with pkgs;
-		let
+    services.dbus.enable = true;
+
+    environment.systemPackages = with pkgs; let
       sys = pkgs.stdenv.hostPlatform.system;
     in [
+			cinny-desktop
+      dbus
+			devenv
+      quickshell
       firefox
       vim
+			alejandra
       git
       fzf
       grc
       obsidian
+			libnotify
       bluetui
       pstree
       zip
@@ -56,19 +68,20 @@
       ripgrep
       hwinfo
       udiskie
-      fetch
       github-cli
       btop
       htop
       ffmpeg
-      tuxedo
+      pkgsUnstable.tuxedo
+      pkgsUnstable.fetch
+			fastfetch
       bat
       lolcat
       nnn
       aria2
       self.packages.${sys}.zen
       self.packages.${sys}.zathura
-			xdotool
+      xdotool
       self.packages.${sys}.rofi
       self.packages.${sys}.tealdeer
     ];
