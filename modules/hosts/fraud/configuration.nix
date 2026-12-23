@@ -15,7 +15,7 @@
       nvim
       kitty
       niri
-			dunst
+      dunst
       hyprland
       sddm
       base
@@ -43,18 +43,18 @@
     environment.systemPackages = with pkgs; let
       sys = pkgs.stdenv.hostPlatform.system;
     in [
-			cinny-desktop
+      cinny-desktop
       dbus
-			devenv
+      devenv
       quickshell
       firefox
       vim
-			alejandra
+      alejandra
       git
       fzf
       grc
       obsidian
-			libnotify
+      libnotify
       bluetui
       pstree
       zip
@@ -74,7 +74,7 @@
       ffmpeg
       pkgsUnstable.tuxedo
       pkgsUnstable.fetch
-			fastfetch
+      fastfetch
       bat
       lolcat
       nnn
