@@ -1,7 +1,6 @@
 {
   self,
   inputs,
-  config,
   ...
 }: {
   flake.nixosConfigurations.fraud = inputs.nixpkgs.lib.nixosSystem {
